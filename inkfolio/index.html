@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Inkfolio • PDF editor</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><svg width="33" height="35" viewBox="0 0 34 36" fill="#f45632"><path d="M2 8 18 0v10L2 18zm0 14L32 7v10L2 32zm13 7 17-8v9l-12 6z"/></svg>Inkfolio</strong><span id="filename">Amalfi Coast.pdf</span><div><button id="upload"><i data-lucide="folder-open"></i>Open PDF</button><button class="primary" id="save"><i data-lucide="download"></i><span>Download</span> PDF</button></div></header>
+<nav><div><button id="panel" title="Toggle pages"><i data-lucide="panel-left"></i></button><b></b><button id="undo" title="Undo" disabled><i data-lucide="undo-2"></i></button><button id="redo" title="Redo" disabled><i data-lucide="redo-2"></i></button></div>
+<div id="tools"><button id="edit" class="active"><i data-lucide="text-cursor-input"></i>Edit text</button><button id="add"><i data-lucide="type"></i>Add text</button><button id="picture"><i data-lucide="image-plus"></i>Image</button><button id="box"><i data-lucide="square"></i>Shape</button></div>
+<div><button id="minus" title="Zoom out"><i data-lucide="minus"></i></button><button id="zoom" title="Reset zoom">100%</button><button id="plus" title="Zoom in"><i data-lucide="plus"></i></button><b></b><button id="fit" title="Fit width"><i data-lucide="maximize"></i></button></div></nav>
+<main><aside><h3>Pages <small id="count">3</small></h3><section id="thumbs"></section></aside>
+<article><div id="sheet"><img id="paper" alt="PDF page"><div id="layer"></div></div></article>
+<form id="props"><h3><span id="heading">Text properties</span><button type="button" id="close" title="Deselect"><i data-lucide="x"></i></button></h3>
+<div id="empty">Click a line of text on the page to edit it.</div>
+<section id="fields">
+<div id="typography"><label>Text content<textarea id="content" rows="3" required></textarea></label>
+<label>Font<select id="face"><option value="">Original</option><option>Helvetica</option><option>Times</option><option>Courier</option><option value="custom">Load TTF / OTF…</option></select></label>
+<div class="row"><label>Size (pt)<input id="size" type="number" step="any" min=".1" max="2000" required></label><label>Style<div class="row"><button id="bold" type="button" title="Bold"><i data-lucide="bold"></i></button><button id="italic" type="button" title="Italic"><i data-lucide="italic"></i></button></div></label></div></div>
+<label id="tint">Color<div id="picker"><input type="color" id="color"><span id="hex"></span></div></label>
+<div id="dims" class="row"><label>Width<input type="number" min="1" step="any" id="wide"></label><label>Height<input type="number" min="1" step="any" id="high"></label></div>
+<details><summary>Position</summary><div class="row"><label>X<input id="left" type="number" step="any" required></label><label>Y<input id="top" type="number" step="any" required></label></div></details>
+<label id="fitrow"><input id="shrink" type="checkbox" checked>Fit within original width</label>
+<button class="primary" id="apply"><i data-lucide="check"></i>Apply changes</button><button type="button" id="remove"><i data-lucide="trash-2"></i>Delete text</button></section>
+<footer><i data-lucide="shield-check"></i>Files stay on this device</footer></form></main>
+<input hidden type="file" accept=".pdf" id="file"><input hidden type="file" accept=".ttf,.otf" id="fontfile"><input hidden type="file" accept="image/jpeg,image/png" id="photo">
+<div id="toast" hidden></div><script src="lucide.min.js"></script><script>lucide.createIcons()</script><script type="module">import("./app.js").catch(()=>{document.getElementById("empty").textContent="Editor failed to load. Refresh this page in a current browser.";alert("PDF engine unavailable. Please refresh the page.")})</script></html>
